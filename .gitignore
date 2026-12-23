@@ -1,7 +1,7 @@
 node_modules/
 dist/
 build/
-coverage/
+/coverage/
 .cache/
 .vite/
 *.tsbuildinfo
