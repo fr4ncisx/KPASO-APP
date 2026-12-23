@@ -1,0 +1,117 @@
+name: kpaso
+
+services:
+  dependencies:
+    image: oven/bun:1.4.3
+    working_dir: /workspace
+    entrypoint: ["bun"]
+    command: ["install", "--frozen-lockfile"]
+    volumes:
+      - .:/workspace:ro
+      - node-modules:/workspace/node_modules
+      - api-node-modules:/workspace/apps/api/node_modules
+      - web-node-modules:/workspace/apps/web/node_modules
+      - bun-install-cache:/root/.bun/install/cache
+    mem_limit: 512m
+    cpus: 2.0
+    restart: "no"
+
+  database:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_DB: kpaso
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Use the local example configuration}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - database-data:/var/lib/postgresql
+      - ./database/init/20-roles.sql:/docker-entrypoint-initdb.d/20-kpaso-roles.sql:ro
+    mem_limit: 512m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kpaso"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  api:
+    image: node:24.13.0-bookworm-slim
+    working_dir: /workspace
+    command:
+      - sh
+      - -ec
+      - |
+        env_files="--env-file=/workspace/.env.example"
+        if [ -f /workspace/.env ]; then env_files="$$env_files --env-file=/workspace/.env"; fi
+        node $$env_files apps/api/src/database/migrate.ts
+        node $$env_files apps/api/src/features/coverage-data/import.ts
+        node $$env_files apps/api/src/features/neighborhood-data/import.ts
+        exec node $$env_files --watch apps/api/src/main.ts
+    environment:
+      API_HOST: 0.0.0.0
+      PGHOST: database
+      PGPORT: "5432"
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - .:/workspace:ro
+      - node-modules:/workspace/node_modules
+      - api-node-modules:/workspace/apps/api/node_modules
+      - web-node-modules:/workspace/apps/web/node_modules
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      dependencies:
+        condition: service_completed_successfully
+      database:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/ready').then(response => process.exit(response.status === 200 ? 0 : 1), () => process.exit(1))"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+  web:
+    image: node:24.13.0-bookworm-slim
+    working_dir: /workspace/apps/web
+    command: ["node", "../../node_modules/vite/bin/vite.js", "--host", "0.0.0.0"]
+    environment:
+      API_PROXY_TARGET: http://api:3001
+      VITE_PUBLIC_ORIGIN: ${VITE_PUBLIC_ORIGIN:-http://127.0.0.1:5174}
+      VITE_MODERATION_ORIGIN: ${VITE_MODERATION_ORIGIN:-http://moderation.localhost:5174}
+    ports:
+      - "127.0.0.1:5174:5174"
+    volumes:
+      - .:/workspace:ro
+      - node-modules:/workspace/node_modules
+      - api-node-modules:/workspace/apps/api/node_modules
+      - web-node-modules:/workspace/apps/web/node_modules
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5174/').then(response => process.exit(response.status === 200 ? 0 : 1), () => process.exit(1))"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  database-data:
+  node-modules:
+  api-node-modules:
+  web-node-modules:
+  bun-install-cache:

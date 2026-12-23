@@ -1,0 +1,80 @@
+.panel { --tone-accent: var(--color-river); display: grid; width: min(100%, 56rem); grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.35fr); overflow: hidden; margin: clamp(1.5rem, 5vw, 3.5rem) auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: var(--shadow-panel); }
+.panel[data-tone='error'] { --tone-accent: var(--color-danger); border-color: color-mix(in srgb, var(--color-danger) 30%, var(--border-subtle)); }
+.panel[data-tone='recovery'] { --tone-accent: var(--color-warning); border-color: color-mix(in srgb, var(--color-warning) 35%, var(--border-subtle)); }
+.signalArt { position: relative; display: grid; min-height: 18rem; place-items: center; overflow: hidden; background: color-mix(in srgb, var(--tone-accent) 7%, var(--color-surface-inset)); }
+.signalArt::before { position: absolute; right: -3rem; bottom: -4rem; width: 15rem; height: 15rem; border-radius: 50%; background: color-mix(in srgb, var(--tone-accent) 16%, transparent); content: ""; }
+.signalRings { position: relative; width: min(74%, 15rem); aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--tone-accent) 46%, var(--color-ink)); border-radius: 50%; opacity: 0.78; }
+.signalRings::before, .signalRings::after { position: absolute; border: 1px solid color-mix(in srgb, var(--tone-accent) 24%, transparent); border-radius: 50%; content: ""; }
+.signalRings::before { inset: 1.75rem; }
+.signalRings::after { inset: 3.5rem; border-color: color-mix(in srgb, var(--tone-accent) 55%, var(--color-ink)); }
+.panel[data-tone='recovery'] .signalRings::after { animation: mod-signal-pulse 2.2s ease-out infinite; }
+.symbol { position: absolute; display: grid; width: 5rem; height: 5rem; place-items: center; border: 1px solid color-mix(in srgb, var(--tone-accent) 26%, var(--border-subtle)); border-radius: 50%; background: var(--color-surface); box-shadow: var(--shadow-control); color: var(--tone-accent); }
+.symbol svg { width: 2.125rem; height: 2.125rem; margin: 0; }
+.content { display: grid; align-content: center; min-width: 0; gap: 0.75rem; padding: clamp(1.5rem, 4vw, 3rem); }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; color: var(--tone-accent); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.content h1 { max-width: 22ch; margin: 0; color: var(--color-ink); font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 750; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
+.content h1[tabindex] { position: relative; }
+.content h1[tabindex]:focus-visible { outline: none; }
+.content h1[tabindex]:focus-visible::after { position: absolute; bottom: -6px; left: 0; display: block; width: 3rem; height: 3px; border-radius: 2px; background: var(--color-primary); content: ""; }
+@media (forced-colors: active) {
+  .content h1[tabindex]:focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
+  .content h1[tabindex]:focus-visible::after { display: none; }
+}
+.description { max-width: 46ch; margin: 0; color: var(--color-muted); font-size: 0.9375rem; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.iconSkeleton { width: 5rem; height: 5rem; border-radius: 50%; }
+.titleSkeleton { width: min(20rem, 84%); height: 1.75rem; border-radius: 6px; }
+.descriptionSkeleton { width: min(17rem, 68%); height: 1rem; border-radius: 4px; }
+
+@keyframes mod-signal-pulse {
+  0% { opacity: 0.9; transform: scale(0.86); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+@media (max-width: 720px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .signalArt { min-height: 9rem; }
+  .signalRings { width: 7.5rem; }
+  .signalRings::before { inset: 1rem; }
+  .signalRings::after { inset: 2rem; }
+  .symbol { width: 3.5rem; height: 3.5rem; }
+  .symbol svg { width: 1.75rem; height: 1.75rem; }
+  .content { padding: 1.5rem 1.25rem; }
+  .content h1 { font-size: clamp(1.5rem, 6.5vw, 2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel[data-tone='recovery'] .signalRings::after { animation: none; }
+}
+
+.unavailableState {
+  display: grid;
+  width: min(100%, 72rem);
+  margin: clamp(1.5rem, 5vh, 3.5rem) auto;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.unavailableIntro { display: grid; align-content: start; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); }
+.unavailableHeading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.unavailableIcon { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border: 1px solid color-mix(in srgb, var(--color-warning) 30%, var(--border-subtle)); border-radius: 12px; background: color-mix(in srgb, var(--color-warning) 9%, var(--color-surface)); color: var(--color-warning); }
+.unavailableIcon svg { width: 1.25rem; height: 1.25rem; margin: 0; vertical-align: middle; }
+.unavailableHeading h1 { max-width: 15ch; margin: 0; color: var(--color-ink); font-family: var(--font-heading); font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
+.unavailableDescription { max-width: 48ch; margin: 0; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.65; }
+.unavailableGuide { padding: clamp(1.25rem, 3vw, 2rem); border-top: 1px solid var(--border-subtle); background: var(--color-surface-inset); }
+.unavailableGuide h2 { margin: 0; color: var(--color-ink); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; }
+.unavailableGuide > p { margin: 0.5rem 0 0; color: var(--color-muted); font-size: 0.875rem; line-height: 1.5; }
+.unavailableSteps { position: relative; display: grid; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.unavailableSteps::before { position: absolute; top: 1rem; bottom: 1rem; left: 0.3125rem; width: 1px; background: color-mix(in srgb, var(--color-river) 38%, var(--border-subtle)); content: ''; }
+.unavailableSteps li { position: relative; display: grid; min-height: 3.5rem; grid-template-columns: 0.75rem minmax(0, 1fr); align-items: center; gap: 0.875rem; padding: 0.75rem 0; border-top: 1px solid var(--border-subtle); color: var(--color-ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.45; }
+.unavailableStepNode { z-index: 1; width: 0.75rem; height: 0.75rem; border: 2px solid var(--color-river); border-radius: 50%; background: var(--color-surface); }
+
+@media (min-width: 720px) {
+  .unavailableState { grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr); align-items: stretch; }
+  .unavailableHeading { grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; gap: 1rem; }
+  .unavailableDescription { margin-left: 3.75rem; }
+  .unavailableGuide { align-self: stretch; border-top: 0; border-left: 1px solid var(--border-subtle); }
+}

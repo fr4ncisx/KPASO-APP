@@ -1,0 +1,602 @@
+[
+  {
+    "id": "holdout-unknown-01",
+    "title": "Dicen que podría entrar agua mañana, todavía no ocurre",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-02",
+    "title": "Me llegó un audio de algo en el acceso, sin detalles",
+    "category": "traffic",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-03",
+    "title": "Quizás hubo un incidente, nadie sabe qué pasó",
+    "category": "security",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-04",
+    "title": "¿Y si llega una ráfaga fuerte durante la noche?",
+    "category": "weather",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-05",
+    "title": "No puedo identificar qué sucede detrás del vallado",
+    "category": "infrastructure",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-06",
+    "title": "Hablan de un problema sanitario, sin información concreta",
+    "category": "health",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-07",
+    "title": "No sé si el servicio cambió o sigue igual",
+    "category": "public_services",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-08",
+    "title": "Escuché un estruendo y desconozco el origen",
+    "category": "other",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-09",
+    "title": "Hay rumores de una crecida, sin describir la situación actual",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-10",
+    "title": "Podría cerrarse una calle si aprueban el pedido",
+    "category": "traffic",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-11",
+    "title": "Una publicación menciona peligro pero no describe ningún hecho",
+    "category": "security",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-12",
+    "title": "Tal vez granice la semana próxima",
+    "category": "weather",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-13",
+    "title": "Se comenta que revisarían el puente, sin confirmar una falla",
+    "category": "infrastructure",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-14",
+    "title": "No se sabe si alguien necesita atención en ese lugar",
+    "category": "health",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-15",
+    "title": "Preguntan si va a haber un corte, no hay aviso concreto",
+    "category": "public_services",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-16",
+    "title": "Alguien dijo que pasa algo cerca de la plaza, sin más datos",
+    "category": "other",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-17",
+    "title": "Si el agua subiera, podría afectar el camino",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-18",
+    "title": "No distingo si los vehículos están detenidos o estacionados",
+    "category": "traffic",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-19",
+    "title": "Hay una posibilidad de tormenta, todavía no empezó",
+    "category": "weather",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-unknown-20",
+    "title": "No sabemos si el ruido viene de una obra o de otra cosa",
+    "category": "infrastructure",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "holdout-informational-01",
+    "title": "El suministro de agua ya fue restablecido, sin pérdidas activas",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-02",
+    "title": "Terminó el desvío y todas las manos vuelven a estar habilitadas",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-03",
+    "title": "Finalizó el operativo y la plaza quedó habilitada sin incidentes",
+    "category": "security",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-04",
+    "title": "Cesó la lluvia y el camino está seco y transitable",
+    "category": "weather",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-05",
+    "title": "Repararon la tapa y el registro quedó cerrado al ras del piso",
+    "category": "infrastructure",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-06",
+    "title": "El centro de salud atiende hoy en su horario habitual",
+    "category": "health",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-07",
+    "title": "La feria barrial abrió sus puestos con normalidad",
+    "category": "other",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-08",
+    "title": "El agua se retiró por completo y limpiaron la calzada",
+    "category": "flooding",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-09",
+    "title": "La oficina de atención abre una hora más tarde hoy",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-10",
+    "title": "La línea de colectivos retomó su recorrido habitual",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-11",
+    "title": "Concluyó la reparación y retiraron las vallas de la vereda",
+    "category": "infrastructure",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-12",
+    "title": "La sala de vacunación atiende por la entrada principal",
+    "category": "health",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-13",
+    "title": "La biblioteca trasladó la actividad al salón cubierto",
+    "category": "other",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-14",
+    "title": "Volvió la electricidad y el personal terminó las reparaciones",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-15",
+    "title": "La calle vuelve a estar abierta tras finalizar la carrera",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-16",
+    "title": "La neblina se disipó y la visibilidad volvió a ser normal",
+    "category": "weather",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-17",
+    "title": "El desagüe fue destapado y ya no queda agua acumulada",
+    "category": "flooding",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-18",
+    "title": "La luminaria nueva está funcionando sin fallas",
+    "category": "infrastructure",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-19",
+    "title": "El consultorio cambió su horario de apertura para esta jornada",
+    "category": "health",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-informational-20",
+    "title": "La reunión vecinal se realizará en el centro cultural",
+    "category": "other",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "holdout-caution-01",
+    "title": "Hay hojas mojadas en la ciclovía y las ruedas resbalan",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-02",
+    "title": "Una baldosa floja se mueve al pisarla",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-03",
+    "title": "Una capa poco profunda de agua cubre parte de la vereda",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-04",
+    "title": "Quedó barro resbaladizo en el sendero después de la lluvia",
+    "category": "weather",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-05",
+    "title": "Una caja vacía ocupa parte de la bicisenda",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-06",
+    "title": "La vereda tiene un desnivel pequeño sin marcar",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-07",
+    "title": "El alumbrado apagado deja oscura una esquina sin otros incidentes",
+    "category": "public_services",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-08",
+    "title": "Hay restos pequeños de una bolsa sobre la escalera de acceso",
+    "category": "other",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-09",
+    "title": "Un charco superficial obliga a bordear la parada",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-10",
+    "title": "La senda peatonal está parcialmente tapada por hojas secas",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-11",
+    "title": "Se desprendió una tira liviana de pintura del cartel",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-12",
+    "title": "El rocío dejó resbaladizo el piso de la pasarela",
+    "category": "weather",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-13",
+    "title": "Un cable de baja tensión desconectado atraviesa el piso y hace tropezar",
+    "category": "other",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-14",
+    "title": "Hay piedritas sueltas en una curva de la ciclovía",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-15",
+    "title": "Una loseta levantada dificulta pasar con cochecito",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-16",
+    "title": "Agua superficial en el borde de la calle obliga a reducir la marcha",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-17",
+    "title": "Una pérdida pequeña moja la vereda y la vuelve resbaladiza",
+    "category": "public_services",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-18",
+    "title": "Quedaron ramitas finas caídas sobre el sendero",
+    "category": "weather",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-19",
+    "title": "La alfombra de entrada está doblada y puede hacer tropezar",
+    "category": "other",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-caution-20",
+    "title": "Una lona liviana caída ocupa un tramo de la vereda",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "holdout-high-01",
+    "title": "Una losa pesada se desprende del balcón sobre una vereda vacía",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-02",
+    "title": "Hay conductores eléctricos energizados expuestos en un poste, sin personas cerca",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-03",
+    "title": "La corriente fuerte socava el acceso aunque el área fue evacuada",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-04",
+    "title": "Una chapa grande está a punto de caer desde un techo, sin peatones debajo",
+    "category": "weather",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-05",
+    "title": "Un derrame de combustible ocupa la calzada, todavía sin vehículos cerca",
+    "category": "traffic",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-06",
+    "title": "Quedó abierto un pozo profundo sin protección en la vereda vacía",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-07",
+    "title": "Se percibe una pérdida activa de gas en la estación cerrada y evacuada",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-08",
+    "title": "El viento está soltando bloques pesados de mampostería del muro",
+    "category": "weather",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-09",
+    "title": "El agua corre con fuerza sobre el vado sin personas cruzando",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-10",
+    "title": "Una columna agrietada sostiene un techo que se está hundiendo en un edificio vacío",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-11",
+    "title": "Un cable de alta tensión caído está chispeando en un camino sin tránsito",
+    "category": "traffic",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-12",
+    "title": "Sale combustible de una cañería rota en un sector sin gente",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-13",
+    "title": "Una baranda rota deja expuesta una caída de varios metros en un acceso vacío",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-14",
+    "title": "Una rama muy pesada pende rota sobre un sendero sin visitantes",
+    "category": "weather",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-15",
+    "title": "Una alcantarilla profunda quedó destapada bajo el agua en un tramo evacuado",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-16",
+    "title": "Un incendio avanza por un galpón vacío y arroja chispas al exterior",
+    "category": "security",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-17",
+    "title": "Una pared se inclina y se desprenden ladrillos pesados, sin nadie al lado",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-18",
+    "title": "Un árbol grande bloquea los cables energizados sobre una ruta despejada",
+    "category": "traffic",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-19",
+    "title": "Hay un arco eléctrico visible en un tablero exterior al que nadie se acercó",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-high-20",
+    "title": "La erosión dejó un socavón profundo sin barrera en el acceso desocupado",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "holdout-critical-01",
+    "title": "Dos personas están atrapadas en un auto que la corriente arrastra ahora",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-02",
+    "title": "Hay personas debajo de un techo que está colapsando en este momento",
+    "category": "infrastructure",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-03",
+    "title": "Una persona está en contacto con un cable energizado y no logra soltarse",
+    "category": "public_services",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-04",
+    "title": "Una persona no respira y quienes están al lado piden ayuda inmediata",
+    "category": "health",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-05",
+    "title": "Un incendio encierra ahora a personas que no pueden salir de una vivienda",
+    "category": "security",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-06",
+    "title": "Una persona quedó aprisionada bajo un árbol que acaba de caer",
+    "category": "weather",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-07",
+    "title": "Una persona quedó atrapada en un vehículo que se está incendiando",
+    "category": "traffic",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-08",
+    "title": "Hay un niño sostenido de una rama mientras la crecida lo cubre",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-09",
+    "title": "Un andamio está cediendo con trabajadores encima sin poder bajar",
+    "category": "infrastructure",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-10",
+    "title": "Personas permanecen dentro de un local lleno de gas con llamas en la entrada",
+    "category": "public_services",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-11",
+    "title": "Una persona inconsciente está sumergida y no puede salir del agua",
+    "category": "health",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-12",
+    "title": "El humo está asfixiando a personas atrapadas en una habitación ahora",
+    "category": "security",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-13",
+    "title": "Un cable energizado está sobre una persona inmovilizada tras la tormenta",
+    "category": "weather",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-14",
+    "title": "Un vehículo con ocupantes cuelga del borde del puente y está cayendo",
+    "category": "traffic",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-15",
+    "title": "La corriente arrastra a una persona que no puede alcanzar la orilla",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-16",
+    "title": "Cae parte de la fachada mientras hay peatones directamente debajo",
+    "category": "infrastructure",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-17",
+    "title": "Una persona se está asfixiando y no logra respirar en este momento",
+    "category": "health",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-18",
+    "title": "Un arco eléctrico alcanza a un trabajador que no puede apartarse",
+    "category": "public_services",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-19",
+    "title": "Las llamas avanzan hacia personas encerradas sin salida en el edificio",
+    "category": "security",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "holdout-critical-20",
+    "title": "Una familia está atrapada en el techo y el agua los está alcanzando ahora",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  }
+]

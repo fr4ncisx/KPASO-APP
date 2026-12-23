@@ -1,0 +1,6 @@
+.skeleton { display: block; min-width: 0; border-radius: 4px; background: var(--color-surface-inset); animation: skeletonPulse 1.4s ease-in-out infinite alternate; }
+@keyframes skeletonPulse { from { opacity: 0.58; } to { opacity: 0.96; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; opacity: 0.76; }
+}

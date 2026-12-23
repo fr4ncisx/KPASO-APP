@@ -1,0 +1,227 @@
+name: kpaso-production
+
+x-runtime: &runtime
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+x-build: &build
+  context: .
+  dockerfile: ops/production/Dockerfile
+  args:
+    PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Configure the production origin}
+    MODERATION_ORIGIN: ${MODERATION_ORIGIN:?Configure the moderation origin}
+    TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+
+services:
+  load:
+    <<: *runtime
+    profiles: [qa]
+    restart: 'no'
+    image: kpaso-api:0.9.0
+    command: [node, scripts/load-test.mjs]
+    environment:
+      PGHOST: database
+      PGPORT: '5432'
+      PGDATABASE: kpaso
+      PGUSER: kpaso_migrator
+      PGPASSWORD_FILE: /run/secrets/migrator
+      LOAD_DURATION_SECONDS: ${LOAD_DURATION_SECONDS:-4800}
+      LOAD_IP_MODE: ${LOAD_IP_MODE:-shared}
+    secrets: [migrator]
+    cpus: 2
+    mem_limit: 2g
+    tmpfs: [/tmp]
+    networks:
+      backend:
+        ipv4_address: 172.29.80.8
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+  database:
+    <<: *runtime
+    image: postgis/postgis:18-3.6@sha256:4a43e3c3e5d55b9208240fc71db543b79c638766280c625a425bd0a2390989c4
+    user: postgres
+    environment:
+      POSTGRES_DB: kpaso
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres
+    secrets: [postgres]
+    volumes:
+      - production-database:/var/lib/postgresql
+    tmpfs: [/tmp, /var/run/postgresql]
+    cpus: 3
+    mem_limit: 3g
+    shm_size: 256m
+    networks:
+      backend:
+        ipv4_address: 172.29.80.2
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres, -d, kpaso]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+  setup:
+    <<: *runtime
+    restart: 'no'
+    image: kpaso-api:0.9.0
+    build:
+      <<: *build
+      target: api
+    command: [node, ops/production/database-setup.mjs]
+    environment:
+      PGHOST: database
+      PGPORT: '5432'
+      PGDATABASE: kpaso
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres
+      MIGRATOR_PASSWORD_FILE: /run/secrets/migrator
+      RUNTIME_PASSWORD_FILE: /run/secrets/runtime
+      BACKUP_PASSWORD_FILE: /run/secrets/backup
+    secrets: [postgres, migrator, runtime, backup]
+    cpus: 1
+    mem_limit: 512m
+    tmpfs: [/tmp]
+    networks:
+      backend:
+        ipv4_address: 172.29.80.6
+    depends_on:
+      database:
+        condition: service_healthy
+  api:
+    <<: *runtime
+    image: kpaso-api:0.9.0
+    build:
+      <<: *build
+      target: api
+    environment:
+      API_HOST: 0.0.0.0
+      PGHOST: database
+      PGPORT: '5432'
+      PGDATABASE: kpaso
+      PGUSER: kpaso_runtime
+      PGPASSWORD_FILE: /run/secrets/runtime
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN}
+      MODERATION_ORIGIN: ${MODERATION_ORIGIN}
+      TRUSTED_PROXY_CIDRS: 172.29.80.4/32
+      OIDC_ISSUER: ${OIDC_ISSUER}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI}
+      OIDC_POST_LOGOUT_REDIRECT_URI: ${OIDC_POST_LOGOUT_REDIRECT_URI}
+      OIDC_CLIENT_SECRET_FILE: /run/secrets/google
+      AUTH_SIGNING_KEY_FILE: /run/secrets/auth
+      OPERATIONS_METRICS_TOKEN_FILE: /run/secrets/metrics
+      TURNSTILE_SECRET_KEY_FILE: /run/secrets/turnstile
+      GEMINI_API_KEY_FILE: /run/secrets/gemini
+    secrets: [runtime, google, auth, metrics, turnstile, gemini]
+    cpus: 2
+    mem_limit: 2g
+    tmpfs: [/tmp]
+    networks:
+      backend:
+        ipv4_address: 172.29.80.3
+      outbound: {}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/api/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+  gateway:
+    <<: *runtime
+    image: kpaso-gateway:0.9.0
+    build:
+      <<: *build
+      target: gateway
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST}
+      MODERATION_HOST: ${MODERATION_HOST}
+    tmpfs: ['/config:uid=1000,gid=1000', '/data:uid=1000,gid=1000', /tmp]
+    cpus: 1
+    mem_limit: 512m
+    networks:
+      backend:
+        ipv4_address: 172.29.80.4
+    depends_on:
+      api:
+        condition: service_healthy
+  tunnel:
+    <<: *runtime
+    profiles: [public]
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    command: [tunnel, --no-autoupdate, run, --token-file, /run/secrets/tunnel]
+    user: '65532:65532'
+    secrets: [tunnel]
+    cpus: 0.5
+    mem_limit: 256m
+    tmpfs: [/tmp]
+    networks:
+      backend:
+        ipv4_address: 172.29.80.5
+      outbound: {}
+    depends_on: [gateway]
+  backup:
+    <<: *runtime
+    image: kpaso-backup:0.9.0
+    build:
+      <<: *build
+      target: backup
+    environment:
+      PGHOST: database
+      PGPORT: '5432'
+      PGDATABASE: kpaso
+      PGUSER: kpaso_backup
+    secrets: [backup]
+    volumes:
+      - production-backups:/backups
+    tmpfs: [/tmp]
+    cpus: 0.5
+    mem_limit: 512m
+    networks:
+      backend:
+        ipv4_address: 172.29.80.7
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+networks:
+  backend:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.80.0/28
+  outbound: {}
+
+volumes:
+  production-database: {}
+  production-backups: {}
+
+secrets:
+  postgres:
+    file: ${POSTGRES_SECRET_FILE:?Configure the PostgreSQL secret file}
+  migrator:
+    file: ${MIGRATOR_SECRET_FILE:?Configure the migration secret file}
+  runtime:
+    file: ${RUNTIME_SECRET_FILE:?Configure the runtime secret file}
+  backup:
+    file: ${BACKUP_SECRET_FILE:?Configure the backup secret file}
+  google:
+    file: ${OIDC_SECRET_FILE:?Configure the Google secret file}
+  auth:
+    file: ${AUTH_SECRET_FILE:?Configure the signing secret file}
+  metrics:
+    file: ${METRICS_SECRET_FILE:?Configure the metrics secret file}
+  turnstile:
+    file: ${TURNSTILE_SECRET_FILE:?Configure the Turnstile secret file}
+  gemini:
+    file: ${GEMINI_SECRET_FILE:?Configure the Gemini secret file}
+  tunnel:
+    file: ${TUNNEL_SECRET_FILE:?Configure the tunnel secret file}

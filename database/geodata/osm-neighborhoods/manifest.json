@@ -1,0 +1,50 @@
+{
+  "version": "2026-10-20",
+  "datasetId": "osm-neighborhoods",
+  "capturedAt": "2026-10-20",
+  "features": [
+    {
+      "modifiedAt": "2024-06-13T15:15:47Z",
+      "osmType": "way",
+      "name": "BARRIO YACIRETA",
+      "localitySourceCode": "820147",
+      "version": 2,
+      "osmId": "374616267",
+      "place": "neighbourhood"
+    },
+    {
+      "modifiedAt": "2016-12-05T00:03:14Z",
+      "osmType": "way",
+      "name": "Asentamiento La Vieja Tablada",
+      "localitySourceCode": "820147",
+      "version": 1,
+      "osmId": "457769863",
+      "place": "neighbourhood"
+    },
+    {
+      "modifiedAt": "2024-11-06T04:07:23Z",
+      "osmType": "way",
+      "name": "Jesuitas",
+      "localitySourceCode": "820147",
+      "version": 2,
+      "osmId": "756397002",
+      "place": "neighbourhood"
+    },
+    {
+      "modifiedAt": "2024-06-04T14:57:23Z",
+      "osmType": "way",
+      "name": "Solares de Paucke",
+      "localitySourceCode": "820154",
+      "version": 3,
+      "osmId": "763259775",
+      "place": "neighbourhood"
+    }
+  ],
+  "source": {
+    "title": "OpenStreetMap contributors",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "apiUrl": "https://api.openstreetmap.org/api/0.6/way/",
+    "license": "Open Database License 1.0 (ODbL)",
+    "attribution": "© OpenStreetMap contributors"
+  }
+}
