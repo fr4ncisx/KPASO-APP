@@ -1,0 +1,51 @@
+{
+  "name": "kpaso",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "packageManager": "bun@1.4.3",
+  "scripts": {
+    "dev": "bun run --filter @kpaso/web dev",
+    "dev:api": "bun run --filter @kpaso/api dev",
+    "dev:all": "node scripts/dev-all.js",
+    "dev:local": "node scripts/dev-all.js --local",
+    "build": "bun run --workspaces build",
+    "typecheck": "tsc --noEmit -p tsconfig.tools.json && bun run --workspaces typecheck",
+    "test": "node --test scripts/dev-all.test.js scripts/load-test.test.js && vitest run --project unit --project web",
+    "build:production": "docker compose --env-file .env.production.example -f compose.production.yaml build api gateway backup",
+    "test:production": "node --test scripts/production-smoke.test.js",
+    "test:load": "node scripts/production-smoke.test.js --full",
+    "test:db": "node --env-file=.env.example node_modules/vitest/vitest.mjs run --project database",
+    "test:severity": "node --env-file=.env.example --env-file-if-exists=.env scripts/evaluate-severity.ts",
+    "test:identity": "node --env-file=.env.example node_modules/vitest/vitest.mjs run --project identity",
+    "test:e2e": "playwright test --config e2e/playwright.config.ts",
+    "test:e2e:ui": "playwright test --config e2e/playwright.config.ts --ui --ui-host 127.0.0.1 --ui-port 9324",
+    "test:e2e:report": "playwright show-report e2e/playwright-report/e2e --host 127.0.0.1 --port 9325",
+    "db:migrate:local": "node --env-file=.env.example apps/api/src/database/migrate.ts",
+    "db:seed:map": "node --env-file=.env.example scripts/seed-map-demo.js",
+    "lint": "eslint . --max-warnings 0",
+    "test:e2e:browsers": "playwright test --config e2e/playwright.browsers.config.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.13.0",
+    "globals": "17.13.0",
+    "jsdom": "29.1.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.2",
+    "vitest": "5.0.5"
+  }
+}
