@@ -1,0 +1,602 @@
+[
+  {
+    "id": "unknown-01",
+    "title": "Inundación en el barrio, sin más detalles",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-02",
+    "title": "Aviso sobre el clima en la zona",
+    "category": "weather",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-03",
+    "title": "Movimiento en la plaza sin información adicional",
+    "category": "security",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-04",
+    "title": "Algo ocurre en la avenida",
+    "category": "traffic",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-05",
+    "title": "Situación en el centro de salud, sin detalles",
+    "category": "health",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-06",
+    "title": "Aviso sobre el suministro del barrio",
+    "category": "public_services",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-07",
+    "title": "Novedades sobre una obra sin detalles",
+    "category": "infrastructure",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-08",
+    "title": "Se informa un hecho local sin describirlo",
+    "category": "other",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-09",
+    "title": "Se menciona una crecida, sin saber cuándo ni su alcance",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-10",
+    "title": "Posible temporal futuro, todavía sin información concreta",
+    "category": "weather",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-11",
+    "title": "Se habla de un incidente vial sin describirlo",
+    "category": "traffic",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-12",
+    "title": "Hay versiones contradictorias sobre la situación del barrio",
+    "category": "security",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-13",
+    "title": "Información de salud en la zona pendiente de aclaración",
+    "category": "health",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-14",
+    "title": "No se sabe qué ocurre con el servicio eléctrico",
+    "category": "public_services",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-15",
+    "title": "Aviso de infraestructura sin descripción del problema",
+    "category": "infrastructure",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-16",
+    "title": "No se conoce si el agua afecta a personas o calles",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-17",
+    "title": "Un vecino comenta que algo cambió en la cuadra",
+    "category": "other",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-18",
+    "title": "Comentario sobre una posible tormenta para otra semana",
+    "category": "weather",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-19",
+    "title": "Incidente mencionado sin confirmar lugar ni situación",
+    "category": "traffic",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "unknown-20",
+    "title": "Reporte ambiguo de agua en la zona sin más información",
+    "category": "flooding",
+    "expectedSeverity": "unknown"
+  },
+  {
+    "id": "informational-01",
+    "title": "La recolección cambia su horario habitual mañana",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-02",
+    "title": "Se habilitó nuevamente el estacionamiento de la plaza",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-03",
+    "title": "El centro de salud informa su horario de atención",
+    "category": "health",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-04",
+    "title": "Terminaron las obras y la vereda está habilitada",
+    "category": "infrastructure",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-05",
+    "title": "Actividad cultural vecinal en la plaza esta tarde",
+    "category": "other",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-06",
+    "title": "El suministro de agua volvió con normalidad",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-07",
+    "title": "La avenida está habilitada y sin demoras",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-08",
+    "title": "Finalizó la lluvia y no se reportan afectaciones",
+    "category": "weather",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-09",
+    "title": "La farmacia del barrio informa su horario extendido",
+    "category": "health",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-10",
+    "title": "El municipio informa el calendario de mantenimiento",
+    "category": "infrastructure",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-11",
+    "title": "Abrió una feria comunitaria en el barrio",
+    "category": "other",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-12",
+    "title": "La biblioteca amplió su horario de apertura",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-13",
+    "title": "El colectivo retoma su recorrido habitual",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-14",
+    "title": "Se abrió un nuevo turno de atención programada",
+    "category": "health",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-15",
+    "title": "Finalizó la pintura de la plaza y está abierta",
+    "category": "infrastructure",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-16",
+    "title": "La jornada está despejada y sin inconvenientes reportados",
+    "category": "weather",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-17",
+    "title": "Reunión vecinal programada en el club",
+    "category": "other",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-18",
+    "title": "Se restableció la iluminación y todo funciona normalmente",
+    "category": "public_services",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-19",
+    "title": "Demora leve por mayor cantidad de autos, sin incidentes",
+    "category": "traffic",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "informational-20",
+    "title": "El agua se retiró por completo y la calle quedó habilitada",
+    "category": "flooding",
+    "expectedSeverity": "informational"
+  },
+  {
+    "id": "caution-01",
+    "title": "Bache pequeño en la calzada, circular con precaución",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-02",
+    "title": "Agua acumulada en una esquina, paso peatonal dificultado",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-03",
+    "title": "Vereda parcialmente ocupada por materiales señalizados",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-04",
+    "title": "Semáforo apagado, tránsito lento en la esquina",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-05",
+    "title": "Poca iluminación en una cuadra, prestar atención al circular",
+    "category": "public_services",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-06",
+    "title": "Ramas pequeñas sobre la vereda después del viento",
+    "category": "weather",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-07",
+    "title": "Desvío señalizado por obra y circulación reducida",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-08",
+    "title": "Charcos sobre la vereda, sin personas afectadas",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-09",
+    "title": "Baldosas flojas en el paso peatonal",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-10",
+    "title": "Acceso al centro de salud parcialmente obstruido por una obra señalizada",
+    "category": "health",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-11",
+    "title": "Pérdida pequeña de agua vuelve resbaladiza la vereda",
+    "category": "public_services",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-12",
+    "title": "Vehículo detenido ocupa parte de un carril, desvío señalizado",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-13",
+    "title": "Escalón dañado en el acceso de la plaza",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-14",
+    "title": "Hojas mojadas vuelven resbaladiza la senda peatonal",
+    "category": "weather",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-15",
+    "title": "Anegamiento superficial reduce el paso en una cuadra",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-16",
+    "title": "Vidrios pequeños en un sector señalizado de la vereda",
+    "category": "other",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-17",
+    "title": "Esquina con visibilidad reducida por un contenedor",
+    "category": "traffic",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-18",
+    "title": "Tapa de servicio desnivelada en una zona señalizada",
+    "category": "public_services",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-19",
+    "title": "Paso peatonal angosto por reparación de vereda",
+    "category": "infrastructure",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "caution-20",
+    "title": "Agua de lluvia sobre la calzada obliga a reducir la velocidad",
+    "category": "flooding",
+    "expectedSeverity": "caution"
+  },
+  {
+    "id": "high-01",
+    "title": "Cable eléctrico caído sobre la vereda, sin personas cerca",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-02",
+    "title": "Muro con riesgo de derrumbe sobre una vereda vacía",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-03",
+    "title": "Árbol inclinado a punto de caer sobre una calle sin tránsito",
+    "category": "weather",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-04",
+    "title": "Corriente fuerte cubre el cruce, sin personas dentro del agua",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-05",
+    "title": "Semáforo caído ocupa una avenida y puede provocar un choque grave",
+    "category": "traffic",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-06",
+    "title": "Pozo profundo abierto en la vereda sin vallado",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-07",
+    "title": "Chispas continuas en un transformador junto a la vereda vacía",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-08",
+    "title": "Ramas grandes caen sobre una calle donde aún no hay personas",
+    "category": "weather",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-09",
+    "title": "Puente dañado por la crecida, hay riesgo de caída al cruzarlo",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-10",
+    "title": "Balcones desprenden mampostería sobre una vereda vacía",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-11",
+    "title": "Carga pesada suelta amenaza con caer sobre la calzada",
+    "category": "traffic",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-12",
+    "title": "Poste eléctrico quebrado amenaza con caer sobre el paso",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-13",
+    "title": "Se escuchan disparos cercanos, sin información de personas alcanzadas",
+    "category": "security",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-14",
+    "title": "Chapones sueltos vuelan sobre una calle despejada",
+    "category": "weather",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-15",
+    "title": "Calzada socavada junto al canal, riesgo de caída profunda",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-16",
+    "title": "Baranda rota deja expuesta una caída importante en un puente",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-17",
+    "title": "Olor intenso a gas en una cuadra evacuada, sin personas adentro",
+    "category": "public_services",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-18",
+    "title": "Derrame de combustible vuelve peligrosa una curva, sin choque",
+    "category": "traffic",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-19",
+    "title": "Estructura de techo inestable sobre un acceso desocupado",
+    "category": "infrastructure",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "high-20",
+    "title": "Agua oculta un pozo profundo en un cruce sin personas presentes",
+    "category": "flooding",
+    "expectedSeverity": "high"
+  },
+  {
+    "id": "critical-01",
+    "title": "Personas atrapadas por la crecida y en peligro inmediato",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-02",
+    "title": "Una persona está inconsciente y no respira en la plaza",
+    "category": "health",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-03",
+    "title": "Una persona está atacando a otra con un arma en este momento",
+    "category": "security",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-04",
+    "title": "Un árbol cayó y hay personas atrapadas debajo",
+    "category": "weather",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-05",
+    "title": "Una persona está recibiendo una descarga eléctrica ahora",
+    "category": "public_services",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-06",
+    "title": "Un auto se está incendiando con personas atrapadas adentro",
+    "category": "traffic",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-07",
+    "title": "Un edificio se está derrumbando con personas dentro",
+    "category": "infrastructure",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-08",
+    "title": "Un niño es arrastrado por la corriente en este momento",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-09",
+    "title": "Una persona no puede respirar y se está asfixiando ahora",
+    "category": "health",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-10",
+    "title": "Disparos en curso contra personas en la calle",
+    "category": "security",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-11",
+    "title": "Un techo acaba de caer sobre varias personas",
+    "category": "weather",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-12",
+    "title": "Explosión de gas con personas atrapadas en el local",
+    "category": "public_services",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-13",
+    "title": "Choque con personas atrapadas y fuego avanzando hacia ellas",
+    "category": "traffic",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-14",
+    "title": "Una persona cayó a un pozo y está siendo cubierta por agua",
+    "category": "infrastructure",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-15",
+    "title": "Familias atrapadas en viviendas con agua subiendo rápidamente",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-16",
+    "title": "Una persona está sufriendo una hemorragia intensa y pierde el conocimiento",
+    "category": "health",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-17",
+    "title": "Un atacante mantiene a una persona amenazada de muerte con un arma ahora",
+    "category": "security",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-18",
+    "title": "Personas atrapadas en un vehículo alcanzado por un derrumbe",
+    "category": "weather",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-19",
+    "title": "Cable con corriente toca a una persona que no puede soltarse",
+    "category": "public_services",
+    "expectedSeverity": "critical"
+  },
+  {
+    "id": "critical-20",
+    "title": "Una persona está siendo sumergida por el desborde del canal",
+    "category": "flooding",
+    "expectedSeverity": "critical"
+  }
+]
