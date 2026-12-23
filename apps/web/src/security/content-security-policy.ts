@@ -1,0 +1,15 @@
+export const contentSecurityPolicy = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "script-src 'self' https://challenges.cloudflare.com",
+  "style-src 'self'",
+  "style-src-attr 'unsafe-inline'",
+  "img-src 'self' data: blob: https://tiles.openfreemap.org",
+  "font-src 'self' data: https://tiles.openfreemap.org",
+  "connect-src 'self' https://tiles.openfreemap.org https://challenges.cloudflare.com",
+  "worker-src 'self' blob:",
+  'frame-src https://challenges.cloudflare.com',
+].join('; ');
