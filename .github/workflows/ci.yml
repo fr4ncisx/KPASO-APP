@@ -1,0 +1,184 @@
+name: CI
+
+run-name: >-
+  CI [${{ github.ref_name }}] by @${{ github.actor }} (${{ github.sha }})
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - '.github/assets/**'
+      - '.gitignore'
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - '.github/assets/**'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  CI: 'true'
+  FORCE_COLOR: '1'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quality-and-build:
+    name: Lint, Typecheck, Unit/Web Tests & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install Bun 1.4.3
+        run: |
+          set -euo pipefail
+          curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.3"
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+
+      - name: Lint
+        run: |
+          set -euo pipefail
+          bun run lint
+
+      - name: Typecheck
+        run: |
+          set -euo pipefail
+          bun run typecheck
+
+      - name: Unit, web, and script tests
+        run: |
+          set -euo pipefail
+          bun run test
+
+      - name: Build workspaces
+        run: |
+          set -euo pipefail
+          bun run build
+
+  database-and-identity:
+    name: PostGIS Integration & Identity Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install Bun 1.4.3
+        run: |
+          set -euo pipefail
+          curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.3"
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: |
+          set -euo pipefail
+          bunx playwright install --with-deps chromium
+
+      - name: Build workspaces
+        run: |
+          set -euo pipefail
+          bun run build
+
+      - name: Start PostGIS database
+        run: |
+          set -euo pipefail
+          docker compose --env-file .env.example up -d --wait database
+
+      - name: Run database integration tests
+        run: |
+          set -euo pipefail
+          bun run test:db
+
+      - name: Run identity integration tests
+        run: |
+          set -euo pipefail
+          bun run test:identity
+
+      - name: Stop PostGIS database
+        if: always()
+        run: |
+          set -euo pipefail
+          docker compose --env-file .env.example down -v
+
+  e2e:
+    name: Playwright E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install Bun 1.4.3
+        run: |
+          set -euo pipefail
+          curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.3"
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: |
+          set -euo pipefail
+          bunx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E suite
+        run: |
+          set -euo pipefail
+          bun run test:e2e
