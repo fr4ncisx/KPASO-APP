@@ -1,0 +1,56 @@
+.page { display: flex; flex-direction: column; min-height: 100svh; background: var(--color-canvas); color: var(--color-ink); }
+.shellContainer { width: 100%; max-width: 100rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 3.25rem); }
+.header { display: flex; min-height: 72px; align-items: center; padding: 0 clamp(1rem, 4vw, 3.5rem); border-bottom: 1px solid var(--border-subtle); background: var(--color-surface); }
+.logo { display: block; width: 132px; height: auto; }
+.main { display: grid; flex: 1 0 auto; place-items: center; padding: clamp(1.25rem, 5vw, 3.5rem); }
+.panel { --signal-accent: var(--color-primary); display: grid; width: min(100%, 60rem); grid-template-columns: minmax(12rem, 0.65fr) minmax(0, 1.35fr); overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-panel); background: var(--color-surface); box-shadow: var(--shadow-panel); }
+.panel[data-status='400'] { --signal-accent: var(--color-danger); }
+.panel[data-status='401'] { --signal-accent: var(--color-river); }
+.panel[data-status='404'] { --signal-accent: var(--color-primary); }
+.panel[data-status='500'] { --signal-accent: var(--color-danger); }
+.panel[data-status='503'] { --signal-accent: var(--color-warning); }
+.panel:focus-visible { outline: none; }
+.panel:focus-visible .symbol { outline: 3px solid var(--signal-accent); outline-offset: 5px; }
+.signalArt { position: relative; display: grid; min-height: 22rem; place-items: center; overflow: hidden; background: var(--color-surface-inset); }
+.signalArt::before { position: absolute; right: -3rem; bottom: -4rem; width: 16rem; height: 16rem; border-radius: 50%; background: color-mix(in srgb, var(--signal-accent) 13%, transparent); content: ""; }
+.signalRings { position: relative; width: min(74%, 22rem); aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--signal-accent) 52%, var(--color-ink)); border-radius: 50%; opacity: 0.78; }
+.signalRings::before, .signalRings::after { position: absolute; border: 1px solid rgb(21 49 61 / 16%); border-radius: 50%; content: ""; }
+.signalRings::before { inset: 2.25rem; }
+.signalRings::after { inset: 4.5rem; border-color: color-mix(in srgb, var(--signal-accent) 58%, var(--color-ink)); }
+.symbol { position: absolute; display: grid; width: 6rem; height: 6rem; place-items: center; border: 1px solid rgb(21 49 61 / 16%); border-radius: 50%; color: var(--signal-accent); background: var(--color-surface); }
+.symbol svg { width: 2.5rem; height: 2.5rem; }
+.signalRecovering .signalRings::after { animation: signal-pulse 2.2s ease-out infinite; }
+.content { align-self: center; padding: clamp(1.5rem, 4vw, 3.25rem); }
+.status { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; color: var(--signal-accent); font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.status::before { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; content: ""; }
+.title { max-width: 17ch; margin: 0; color: var(--color-ink); font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; }
+.description { max-width: 42ch; margin: 1rem 0 0; color: var(--color-muted); font-size: 1rem; line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.5rem; }
+.reference { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: baseline; margin: 1.75rem 0 0; padding-top: 0.875rem; border-top: 1px solid var(--border-subtle); color: var(--color-muted); font-size: 0.75rem; }
+.reference code { color: var(--color-ink); font-family: ui-monospace, Consolas, monospace; font-size: 0.75rem; overflow-wrap: anywhere; }
+
+@keyframes signal-pulse {
+  0% { opacity: 0.9; transform: scale(0.86); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+@media (max-width: 640px) {
+  .header { min-height: 64px; }
+  .logo { width: 116px; }
+  .main { min-height: calc(100svh - 65px); align-items: start; padding: 1rem; }
+  .panel { grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-panel); }
+  .signalArt { min-height: 7rem; }
+  .signalRings { width: 8rem; }
+  .signalRings::before { inset: 1rem; }
+  .signalRings::after { inset: 2rem; }
+  .symbol { width: 3.5rem; height: 3.5rem; }
+  .symbol svg { width: 2rem; height: 2rem; }
+  .content { padding: 1.5rem 1.25rem; }
+  .title { font-size: clamp(1.875rem, 8vw, 2.375rem); }
+  .description { margin-top: 0.75rem; font-size: 0.9375rem; }
+  .reference { margin-top: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signalRecovering .signalRings::after { animation: none; }
+}
