@@ -94,7 +94,7 @@ it('publishes through the browser and reads persisted severity in the list and z
   await page.getByRole('button', { name: /^Publicar aviso$/ }).click();
   await browserExpect(page.getByRole('heading', { name: 'Aviso publicado' })).toBeVisible();
   expect((await pool.query('SELECT title,severity FROM events')).rows).toEqual([{ title, severity: 'critical' }]);
-  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('button', { name: 'Avisos' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Avisos' }).click();
   const article = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title }) });
   await browserExpect(article).toContainText('Peligro crítico estimado');
   const zone = await page.request.get(`${origin}/api/v1/heatmap?bbox=${location.longitude-0.01},${location.latitude-0.01},${location.longitude+0.01},${location.latitude+0.01}`);
@@ -107,7 +107,7 @@ it('persists a browser vote and private report without hiding the notice', async
   await prepareNotice(title);
   await page.getByRole('button', { name: /^Publicar aviso$/ }).click();
   await browserExpect(page.getByRole('heading', { name: 'Aviso publicado' })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('button', { name: 'Avisos' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Avisos' }).click();
   const article = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title }) });
   await article.getByRole('button', { name: /Sigue ocurriendo/ }).click();
   await browserExpect(article.getByRole('button', { name: /Sigue ocurriendo/ })).toHaveAttribute('aria-pressed', 'true');
@@ -144,7 +144,7 @@ it('does not duplicate a committed notice when its response is lost and the user
   await page.getByRole('link', { name: 'Cómo funciona', exact: true }).first().click();
   await page.goBack();
   await browserExpect(page.getByRole('button', { name: 'Publicación sin confirmar' })).toBeDisabled();
-  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('button', { name: 'Avisos' }).click();
+  await page.getByRole('navigation', { name: 'Navegación principal' }).getByRole('link', { name: 'Avisos' }).click();
   await browserExpect(page.getByRole('heading', { name: 'SIMULACIÓN: respuesta perdida' })).toBeVisible();
   expect(submissions).toBe(1);
   expect((await pool.query('SELECT count(*)::int AS total FROM events')).rows).toEqual([{ total: 1 }]);
