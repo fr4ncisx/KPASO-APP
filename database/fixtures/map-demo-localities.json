@@ -1,0 +1,16 @@
+{
+  "source": "https://apis.datos.gob.ar/georef/api/v2.0/localidades?provincia=82&max=1000",
+  "retrievedAt": "2026-10-23",
+  "purpose": "Official settlement centroids with fictional sampling envelopes and weights; not population or urban boundary data.",
+  "localities": [
+    { "sourceCode": "820147", "georefId": "82063170", "longitude": -60.710478441, "latitude": -31.657474953, "weight": 50, "radiusX": 4000, "radiusY": 8500, "northOffset": 4200 },
+    { "sourceCode": "820154", "georefId": "82063180", "longitude": -60.761722306, "latitude": -31.663018754, "weight": 15, "radiusX": 3500, "radiusY": 4500, "northOffset": 0 },
+    { "sourceCode": "820158", "georefId": "82063190", "longitude": -60.837143685, "latitude": -31.771093503, "weight": 8, "radiusX": 2000, "radiusY": 6000, "northOffset": 2000 },
+    { "sourceCode": "820143", "georefId": "82063160", "longitude": -60.567441943, "latitude": -31.606505912, "weight": 7, "radiusX": 1800, "radiusY": 4500, "northOffset": 0 },
+    { "sourceCode": "820142", "georefId": "82063140", "longitude": -60.735448870, "latitude": -31.490893110, "weight": 6, "radiusX": 2600, "radiusY": 3200, "northOffset": -1000 },
+    { "sourceCode": "820161", "georefId": "82070050", "longitude": -60.930152876, "latitude": -31.448890097, "weight": 6, "radiusX": 4000, "radiusY": 4000, "northOffset": 0 },
+    { "sourceCode": "823001", "georefId": "82063100", "longitude": -60.678676504, "latitude": -31.516801566, "weight": 4, "radiusX": 2400, "radiusY": 4200, "northOffset": -2000 },
+    { "sourceCode": "820140", "georefId": "82063080", "longitude": -60.659922468, "latitude": -31.307357755, "weight": 3, "radiusX": 2400, "radiusY": 3000, "northOffset": 0 },
+    { "sourceCode": "820171", "georefId": "82070270", "longitude": -61.077923536, "latitude": -31.552707917, "weight": 1, "radiusX": 2400, "radiusY": 2600, "northOffset": 0 }
+  ]
+}

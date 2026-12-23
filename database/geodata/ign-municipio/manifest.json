@@ -1,0 +1,25 @@
+{
+  "datasetId": "ign-municipio",
+  "version": "2026-10-19",
+  "capturedAt": "2026-10-19",
+  "source": {
+    "title": "Instituto Geográfico Nacional — Municipio",
+    "layer": "ign:municipio",
+    "url": "https://wms.ign.gob.ar/geoserver/ows",
+    "metadataUrl": "https://www.ign.gob.ar/capas-sig/metadata/municipio.pdf",
+    "license": "Libre uso de la información, cumpliendo con la cita adecuada del Instituto Geográfico Nacional",
+    "attribution": "Fuente: Servicio de Catastro e Información Territorial (SCIT), publicada por el Instituto Geográfico Nacional (IGN), capa Municipio (ign:municipio), consulta WFS del 2026-10-19.",
+    "geometryLastModifiedAt": "2019-11-21"
+  },
+  "features": [
+    { "sourceCode": "820140", "name": "Laguna Paiva" },
+    { "sourceCode": "820142", "name": "Recreo" },
+    { "sourceCode": "820143", "name": "San José del Rincón" },
+    { "sourceCode": "820147", "name": "Santa Fe" },
+    { "sourceCode": "820154", "name": "Santo Tomé" },
+    { "sourceCode": "820158", "name": "Sauce Viejo" },
+    { "sourceCode": "820161", "name": "Esperanza" },
+    { "sourceCode": "820171", "name": "San Jerónimo Norte" },
+    { "sourceCode": "823001", "name": "Monte Vera" }
+  ]
+}

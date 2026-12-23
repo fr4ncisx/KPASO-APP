@@ -1,0 +1,6 @@
+CREATE ROLE kpaso_migrator
+  LOGIN PASSWORD 'local-migrations-only'
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+
+GRANT CONNECT, CREATE ON DATABASE kpaso TO kpaso_migrator;
+GRANT USAGE, CREATE ON SCHEMA public TO kpaso_migrator;
